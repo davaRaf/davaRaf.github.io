@@ -131,7 +131,7 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 
 #case .cs-vids{grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px}
 @media (max-width:640px){#case .cs-vids{grid-template-columns:1fr 1fr}}
-#shot{max-width:none;cursor:zoom-out}#shot img{display:block;max-width:min(96vw,1400px);max-height:90vh;border-radius:12px}
+#shot{max-width:none;max-height:none;width:100vw;height:100vh;margin:0;padding:0}#shot .sv{width:100vw;height:100vh;overflow:auto;display:grid;place-items:safe center;overscroll-behavior:contain}#shot img{display:block;max-width:94vw;max-height:86vh;border-radius:12px;cursor:zoom-in;user-select:none;-webkit-user-drag:none}#shot.z img{max-width:none;max-height:none;cursor:grab;border-radius:0}#shot.z.drag img{cursor:grabbing}#shot .hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid var(--line);color:var(--mute);font-size:13px;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}.cs-shots a{position:relative}.cs-shots .zi{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid #3a3a40;display:grid;place-items:center;opacity:.85;transition:opacity .3s}.cs-shots a:hover .zi{opacity:1}.cs-shots .zi svg{width:16px;height:16px}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .steps b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:16px}
@@ -411,7 +411,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     <div><h3 id="vt"></h3><p id="vd"></p><div class="tg" id="vg"></div></div>
   </div>
 </dialog>
-<dialog id="shot" aria-label="Screenshot"><button class="x" aria-label="Close">×</button><img id="shotimg" alt=""></dialog>
+<dialog id="shot" aria-label="Screenshot"><button class="x" aria-label="Close">×</button><div class="sv"><img id="shotimg" alt="" draggable="false"></div><div class="hint">Click to zoom · drag to move · Esc to close</div></dialog>
 
 <script>
 // nav background after scrolling
@@ -477,6 +477,22 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 more.addEventListener('click', () => { all = true; filter('all'); });
 filter('all');
 </script>
-<script>(()=>{const d=document.getElementById("shot"),im=document.getElementById("shotimg");document.querySelectorAll(".cs-shots a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();im.src=a.getAttribute("href");im.alt=(a.querySelector("span")||{}).textContent||"";d.showModal()}));d.addEventListener("click",()=>d.close());})()</script>
+<script>(()=>{const d=document.getElementById("shot"),sv=d.querySelector(".sv"),im=document.getElementById("shotimg");
+const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+const reset=()=>{d.classList.remove("z","drag");im.style.width="";};
+document.querySelectorAll(".cs-shots a").forEach(a=>{const z=document.createElement("span");z.className="zi";z.innerHTML=ic;a.appendChild(z);
+ a.addEventListener("click",e=>{e.preventDefault();reset();im.src=a.getAttribute("href");im.alt=(a.querySelector("span")||{}).textContent||"";d.showModal();});});
+let sx,sy,sl,st,moved=false,down=false;
+im.addEventListener("pointerdown",e=>{if(!d.classList.contains("z"))return;down=true;moved=false;sx=e.clientX;sy=e.clientY;sl=sv.scrollLeft;st=sv.scrollTop;im.setPointerCapture(e.pointerId);});
+im.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;d.classList.add("drag");}sv.scrollLeft=sl-dx;sv.scrollTop=st-dy;});
+im.addEventListener("pointerup",()=>{down=false;d.classList.remove("drag");});
+im.addEventListener("click",e=>{e.stopPropagation();if(moved){moved=false;return;}
+ if(d.classList.contains("z")){reset();return;}
+ const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+ const w=Math.max(im.naturalWidth,r.width*2);d.classList.add("z");im.style.width=w+"px";
+ requestAnimationFrame(()=>{sv.scrollLeft=fx*im.offsetWidth-e.clientX;sv.scrollTop=fy*im.offsetHeight-e.clientY;});});
+d.querySelector(".x").addEventListener("click",()=>d.close());
+sv.addEventListener("click",e=>{if(e.target===sv)d.close();});
+d.addEventListener("close",reset);})()</script>
 </body>
 </html>

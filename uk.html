@@ -131,6 +131,7 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 
 #case .cs-vids{grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px}
 @media (max-width:640px){#case .cs-vids{grid-template-columns:1fr 1fr}}
+#shot{max-width:none;cursor:zoom-out}#shot img{display:block;max-width:min(96vw,1400px);max-height:90vh;border-radius:12px}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .steps b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:16px}
@@ -410,6 +411,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     <div><h3 id="vt"></h3><p id="vd"></p><div class="tg" id="vg"></div></div>
   </div>
 </dialog>
+<dialog id="shot" aria-label="Screenshot"><button class="x" aria-label="Close">×</button><img id="shotimg" alt=""></dialog>
 
 <script>
 // nav background after scrolling
@@ -475,5 +477,6 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 more.addEventListener('click', () => { all = true; filter('all'); });
 filter('all');
 </script>
+<script>(()=>{const d=document.getElementById("shot"),im=document.getElementById("shotimg");document.querySelectorAll(".cs-shots a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();im.src=a.getAttribute("href");im.alt=(a.querySelector("span")||{}).textContent||"";d.showModal()}));d.addEventListener("click",()=>d.close());})()</script>
 </body>
 </html>

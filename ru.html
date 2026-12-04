@@ -129,10 +129,10 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 .cs-more summary{list-style:none;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:12px 20px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;transition:border-color .3s}
 .cs-more summary::-webkit-details-marker{display:none}
 .js .cs-more .r{opacity:1;transform:none}
-.cs-more summary:after{content:"93";transition:transform .3s}
+.cs-more summary:after{content:"↓"}
 .cs-more summary:hover{border-color:#3a3a40}
 .cs-more[open] summary{margin-bottom:36px}
-.cs-more[open] summary:after{transform:rotate(180deg)}
+.cs-more[open] summary:after{content:"↑"}
 @media (max-width:640px){#case .cs-vids.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}#case .cs-vids .tile{scroll-snap-align:start}.cs-more summary{font-size:13.5px;padding:11px 16px}}
 
 @media (max-width:980px){.cs-num,.cs-do{grid-template-columns:1fr 1fr}}

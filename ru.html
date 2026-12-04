@@ -126,14 +126,15 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 .cs-shots img{display:block;width:100%;height:auto}
 .cs-shots span{display:block;font-size:13px;color:var(--mute);padding:10px 14px}
 .cs-note{color:var(--mute);font-size:13px;margin-top:18px}
-.cs-more summary{list-style:none;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:12px 20px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;transition:border-color .3s}
+.cs-more summary{list-style:none;cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:14px 24px;border:1px solid var(--acc);border-radius:999px;background:var(--acc);color:#000;font-size:15px;font-weight:500;transition:opacity .3s}
 .cs-more summary::-webkit-details-marker{display:none}
 .js .cs-more .r{opacity:1;transform:none}
 .cs-more summary:after{content:"↓"}
-.cs-more summary:hover{border-color:#3a3a40}
+.cs-more summary:hover{opacity:.85}
+.cs-more[open] summary{background:transparent;color:var(--fg);border-color:#3a3a40}
 .cs-more[open] summary{margin-bottom:36px}
 .cs-more[open] summary:after{content:"↑"}
-@media (max-width:640px){#case .cs-vids.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}#case .cs-vids .tile{scroll-snap-align:start}.cs-more summary{font-size:13.5px;padding:11px 16px}}
+@media (max-width:640px){#case .cs-vids.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}#case .cs-vids .tile{scroll-snap-align:start}.cs-more summary{display:flex;width:100%;font-size:14px;padding:14px 16px;text-align:center}}
 
 @media (max-width:980px){.cs-num,.cs-do{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.cs-shots{grid-template-columns:1fr}.cs-num{gap:22px 18px}}
@@ -179,7 +180,10 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 .pl p{color:var(--mute);font-size:15px;margin-bottom:16px}
 .pl .tg{display:flex;flex-wrap:wrap;gap:6px}
 .pl .tg span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
-.x{position:fixed;top:16px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1;background:#000}
+.x{position:fixed;top:max(16px,env(safe-area-inset-top));right:18px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #3a3a40;font-size:0;color:var(--fg);background:rgba(0,0,0,.7);-webkit-appearance:none;appearance:none}
+.x:before,.x:after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;border-radius:2px;background:currentColor}
+.x:before{transform:translate(-50%,-50%) rotate(45deg)}.x:after{transform:translate(-50%,-50%) rotate(-45deg)}
+.x:focus{outline:none}.x:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .x:hover{border-color:var(--fg)}
 
 .nr{display:flex;align-items:center;gap:28px}
@@ -202,8 +206,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .nav nav{display:none}
   .stats{grid-template-columns:1fr 1fr;gap:18px 0}
   section{padding:60px 0}
-  .styles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
-  .styles .st{flex:0 0 58%;scroll-snap-align:start}
+  .styles{grid-template-columns:1fr 1fr;gap:18px 12px}
   .grid{grid-template-columns:1fr 1fr;gap:12px 10px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 24px;padding:0 16px}
   .tab{white-space:nowrap}
@@ -246,7 +249,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   <p class="cs-lead r">Для FitDine, приложения про еду и фитнес, я создал <b>Jess</b>, 70-летнюю ИИ-блогершу: её фото, видео и голос сгенерированы. <em>Моя часть: контент-стратегия, сценарии и производство, а ещё рабочее пространство для команды с ежедневным дашбордом аналитики.</em></p>
   <div class="cs-num"><div class="r" style="--d:0.00s"><b>~310K</b><span>просмотров YouTube Shorts за первые 13 дней</span></div><div class="r" style="--d:0.06s"><b>468</b><span>подписчиков, канал с нуля</span></div><div class="r" style="--d:0.12s"><b>132K · 114K</b><span>два ролика больше 100 тыс. просмотров</span></div><div class="r" style="--d:0.18s"><b>56,5%</b><span>зрителей не пролистали ролик (YouTube Studio)</span></div></div>
   <div class="grid cs-vids"><button class="tile r" style="--d:0.00s" data-cat="ai" data-src="videos/fd1.mp4" data-title="Утренняя разминка (0:13)" data-desc="ИИ-инфлюенсер Jess: «Мне 70, без зала и без тренажёров». Хук и движение с первой секунды, за сутки ролик ушёл в рекомендации." data-tags="ИИ-инфлюенсер|YouTube Shorts"><span class="shot"><img src="thumbs/fd1.jpg" alt="" loading="lazy"><span class="play"></span></span><span class="meta"><span class="t">Утренняя разминка (0:13)</span><span class="g">132 тыс. просмотров на YouTube</span></span></button><button class="tile r" style="--d:0.06s" data-cat="ai" data-src="videos/fd2.mp4" data-title="Танцы в зале (0:10)" data-desc="Jess приходит на танцы: «В 70 я не просто смотрю… я танцую с ними». 114 тыс. просмотров за первые два дня." data-tags="ИИ-инфлюенсер|YouTube Shorts"><span class="shot"><img src="thumbs/fd2.jpg" alt="" loading="lazy"><span class="play"></span></span><span class="meta"><span class="t">Танцы в зале (0:10)</span><span class="g">114 тыс. просмотров на YouTube</span></span></button><button class="tile r" style="--d:0.12s" data-cat="ai" data-src="videos/fd3.mp4" data-title="Подвижность в 70 (0:15)" data-desc="«70 лет — и всё ещё двигаюсь так!» Неожиданное движение с первого кадра." data-tags="ИИ-инфлюенсер|YouTube Shorts"><span class="shot"><img src="thumbs/fd3.jpg" alt="" loading="lazy"><span class="play"></span></span><span class="meta"><span class="t">Подвижность в 70 (0:15)</span><span class="g">38 тыс. просмотров на YouTube</span></span></button><button class="tile r" style="--d:0.18s" data-cat="ai" data-src="videos/fd4.mp4" data-title="Баланс на одной ноге (0:14)" data-desc="«Мне 70, и я могу так… Кто повторит?» Вызов зрителю прямо в хуке." data-tags="ИИ-инфлюенсер|YouTube Shorts"><span class="shot"><img src="thumbs/fd4.jpg" alt="" loading="lazy"><span class="play"></span></span><span class="meta"><span class="t">Баланс на одной ноге (0:14)</span><span class="g">14 тыс. просмотров на YouTube</span></span></button></div>
-  <details class="cs-more r"><summary>Доказательства и детали: YouTube Studio, дашборд, моя роль</summary>
+  <details class="cs-more r"><summary>Посмотреть доказательства: YouTube Studio, дашборд, моя роль</summary>
   <div class="cs-do"><div class="r" style="--d:0.00s"><h3>Контент-стратегия</h3><p>Персонаж, контент-план для всех аккаунтов и что тестировать дальше.</p></div><div class="r" style="--d:0.06s"><h3>Сценарии</h3><p>Сценарии по секундам на основе того, что работает у конкурентов.</p></div><div class="r" style="--d:0.12s"><h3>Производство с ИИ</h3><p>Каждый ролик сделан с ИИ: картинка, движение и голос.</p></div><div class="r" style="--d:0.18s"><h3>Рабочее пространство и аналитика</h3><p>Сайт для команды с нуля: материалы, календарь и ежедневный дашборд с удержанием по каждому ролику.</p></div></div>
   <div class="cs-shots"><a class="r" style="--d:0.00s" href="assets/fitdine/yt-studio-28d.jpg" target="_blank" rel="noopener"><img src="assets/fitdine/yt-studio-28d.jpg" alt="YouTube Studio, последние 28 дней: 253 тыс. просмотров, 556 часов просмотра" loading="lazy"><span>YouTube Studio, последние 28 дней: 253 тыс. просмотров, 556 часов просмотра</span></a><a class="r" style="--d:0.06s" href="assets/fitdine/dashboard-growth.jpg" target="_blank" rel="noopener"><img src="assets/fitdine/dashboard-growth.jpg" alt="Дашборд: рост с первого дня и выводы недели" loading="lazy"><span>Дашборд: рост с первого дня и выводы недели</span></a><a class="r" style="--d:0.12s" href="assets/fitdine/dashboard-best.jpg" target="_blank" rel="noopener"><img src="assets/fitdine/dashboard-best.jpg" alt="Дашборд: лучшие Shorts с удержанием и что сработало" loading="lazy"><span>Дашборд: лучшие Shorts с удержанием и что сработало</span></a><a class="r" style="--d:0.18s" href="assets/fitdine/workspace.jpg" target="_blank" rel="noopener"><img src="assets/fitdine/workspace.jpg" alt="Рабочее пространство: анализ конкурентов и сценарии для команды" loading="lazy"><span>Рабочее пространство: анализ конкурентов и сценарии для команды</span></a></div>
   <p class="cs-note r">Цифры из YouTube Studio и публичных счётчиков, 29.11.2026. Скрины настоящие.</p>

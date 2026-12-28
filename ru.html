@@ -96,6 +96,7 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 .tab{position:relative;padding:8px 0 12px;font-size:14px;color:var(--mute);white-space:nowrap}
 .tabs:has(+.prod){margin-bottom:6px;border:0}.prod>span{padding:8px 0;font-size:14px;color:var(--mute)}.prod>span:after{content:":"}.prod>span{white-space:nowrap}
 .tab sup{font-size:11px;margin-left:3px}
+@media (min-width:1240px){.tabs:has(+.prod){column-gap:11px;justify-content:space-between}} /* all formats on one row */
 .tab:after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:1px;background:var(--fg);transition:right .35s var(--ease)}
 .tab:hover,.tab.on{color:var(--fg)}.tab.on:after{right:0}
 .catsub{color:var(--mute);max-width:720px;margin:0 0 26px;font-size:15px}
@@ -336,7 +337,7 @@ dialog::backdrop{background:#000}
 
 <section id="work"><div class="w">
   <div class="hd"><h2>Все работы</h2><button class="ps" type="button" id="clients">Мало времени? Начните с работ для клиентов</button></div>
-  <div class="tabs" role="group" aria-label="Формат"><button class="tab on" data-f="all" aria-pressed="true">Все<sup>157</sup></button><button class="tab" data-f="ugc" aria-pressed="false">Для клиентов<sup>9</sup></button><button class="tab" data-f="ai" aria-pressed="false">ИИ-видео<sup>64</sup></button><button class="tab" data-f="edit" aria-pressed="false">Видеомонтаж<sup>61</sup></button><button class="tab" data-f="motion" aria-pressed="false">Моушн-дизайн<sup>24</sup></button><button class="tab" data-f="mg" aria-pressed="false">Моушн-графика<sup>15</sup></button><button class="tab" data-f="inhouse" aria-pressed="false">Работа в штате<sup>29</sup></button><button class="tab" data-f="zola" aria-pressed="false">Лаш-студия<sup>10</sup></button><button class="tab" data-f="design" aria-pressed="false">Продукт и мода<sup>4</sup></button></div>
+  <div class="tabs" role="group" aria-label="Формат"><button class="tab on" data-f="all" aria-pressed="true">Все<sup>157</sup></button><button class="tab" data-f="ba" aria-pressed="false">До и после<sup>11</sup></button><button class="tab" data-f="ugc" aria-pressed="false">Для клиентов<sup>9</sup></button><button class="tab" data-f="ai" aria-pressed="false">ИИ-видео<sup>64</sup></button><button class="tab" data-f="edit" aria-pressed="false">Видеомонтаж<sup>61</sup></button><button class="tab" data-f="motion" aria-pressed="false">Моушн-дизайн<sup>24</sup></button><button class="tab" data-f="mg" aria-pressed="false">Моушн-графика<sup>15</sup></button><button class="tab" data-f="inhouse" aria-pressed="false">Работа в штате<sup>29</sup></button><button class="tab" data-f="zola" aria-pressed="false">Лаш-студия<sup>10</sup></button><button class="tab" data-f="design" aria-pressed="false">Продукт и мода<sup>4</sup></button></div>
   <div class="tabs prod" role="group" aria-label="По теме"><span>По теме</span><button class="tab" data-f="t-beauty" aria-pressed="false">Бьюти и ресницы<sup>17</sup></button><button class="tab" data-f="t-food" aria-pressed="false">Еда<sup>10</sup></button><button class="tab" data-f="t-home" aria-pressed="false">Дом<sup>6</sup></button><button class="tab" data-f="t-fitness" aria-pressed="false">Фитнес и здоровье<sup>10</sup></button><button class="tab" data-f="t-sport" aria-pressed="false">Спорт<sup>34</sup></button><button class="tab" data-f="t-fashion" aria-pressed="false">Мода<sup>8</sup></button><button class="tab" data-f="t-tech" aria-pressed="false">Приложения и курсы<sup>18</sup></button></div>
   <div class="bar only-ph" id="bar" data-more="Показать ещё {n}" data-see="Смотреть все"><button class="allc" type="button" id="allc" aria-label="Все категории" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M5 9h8M7.5 13h3"/></svg></button><div class="chips" id="chips"></div></div>
   <p class="catsub" data-cat="ai" hidden>Пишу промпты, подбираю референсы, генерирую кадры, потом монтирую и свожу звук.</p><p class="catsub" data-cat="edit" hidden>Говорящие головы, продающие видео (VSL), нарезки из подкастов, UGC, мемы, реклама товаров и бьюти-Reels. Монтирую в CapCut, субтитры и графику делаю в HyperFrames, 3D в Blender.</p><p class="catsub" data-cat="motion" hidden>Мои собственные концепты: люди, речи и истории, а вокруг них текст, коллаж и 3D. Делаю всё кодом, вместе с Claude: макеты в HTML/CSS, рендер в HyperFrames, 3D в Blender. Без After Effects.</p><p class="catsub" data-cat="mg" hidden>Чистая графика без ведущего: ролики для приложений, сайтов и сервисов. Интерфейсы, текст, логотипы и 3D. Большинство сделано для веб-приложения с журналом трейдера, Spotify — мой собственный концепт. Всё кодом, вместе с Claude, 3D в Blender.</p><p class="catsub" data-cat="ugc" hidden>Говорящая голова, нарезка из подкаста, реклама о здоровье в формате VSL, промо магазина и студии. Есть клиенты из США и Чехии.</p><p class="catsub" data-cat="inhouse" hidden>Пять месяцев 2026 года работал в штате бренда и делал рекламу для TikTok, Reels и Shorts: мемы, скетчи, до/после, распаковки и показ товара, а ещё <span class="nb">ИИ-сцены</span> и интро.</p><p class="catsub" data-cat="zola" hidden>Reels на русском для лаш-мастера. Она работает с продукцией ZOLA. Съёмка в салоне и <span class="nb">ИИ-сцены</span>.</p><p class="catsub" data-cat="design" hidden>Концепты рекламы и анимация товаров.</p>
@@ -633,7 +634,7 @@ const inCat = f => { // works of one category, in the order they are shown
 const group = (t, f) => t.dataset.cat.split(' ').includes('ba') ? 'ba' : f === 'motion' ? 'own' : '';
 const bare = t => t.dataset.title.replace(/^[^:]+:\s*(.)/, (_, c) => c.toUpperCase()); // without "Before / after:"
 const filter = (f, n = FIRST) => {
-  cur = f; const m = inCat(f), g = t => group(t, f), tall = !phone.matches && (f === 'motion' || f === 'mg'), shelves = phone.matches && f === 'all'; if (tall) n = Infinity;
+  cur = f; const m = inCat(f), g = t => group(t, f), tall = !phone.matches && (f === 'motion' || f === 'mg' || f === 'ba'), shelves = phone.matches && f === 'all'; if (tall) n = Infinity;
   $('grid').classList.toggle('tall', tall);
   $('grid').append(...(f === 'all' ? tiles : m));
   tiles.forEach(t => { t.hidden = true; });
@@ -641,13 +642,13 @@ const filter = (f, n = FIRST) => {
   heads.forEach(h => { const a = m.filter(t => g(t) === h.dataset.g); h.hidden = a.length < 3 || a[0].hidden || f === h.dataset.g; if (a[0]) a[0].before(h); });
   more.hidden = shelves || m.length <= n; more.textContent = phone.matches ? $('bar').dataset.more.replace('{n}', Math.min(FIRST, m.length - n)) : (f === 'all' ? more.dataset.all : more.dataset.catAll).replace('{n}', m.length);
   document.querySelectorAll('.tab,.chip').forEach(x => { const on = x.dataset.f === f; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-  if (phone.matches) m.forEach(t => { if (group(t, f) === 'ba') t.querySelector('.t').textContent = f === 'ba' ? bare(t) : t.dataset.title; });
+  m.forEach(t => { if (group(t, f) === 'ba') t.querySelector('.t').textContent = f === 'ba' ? bare(t) : t.dataset.title; });
   $('grid').hidden = shelves; $('shelves').hidden = !shelves;
   document.querySelectorAll('.catsub').forEach(p => p.hidden = p.dataset.cat !== (f === 'own' ? 'motion' : f));
   return m;
 };
 const pick = (f, n) => {
-  if (phone.matches) f = f === 'motion' ? 'own' : f; else if (f === 'own' || f === 'ba') f = 'motion';
+  if (phone.matches) f = f === 'motion' ? 'own' : f; else if (f === 'own') f = 'motion';
   filter(f, n);
   if (!phone.matches) { if ($('work').getBoundingClientRect().top < 0) $('work').scrollIntoView({behavior: 'instant'}); return; } // the new list starts at its top
   const c = $('chips'), on = c.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - c.offsetLeft - (c.clientWidth - on.offsetWidth) / 2;

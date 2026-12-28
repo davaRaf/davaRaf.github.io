@@ -9,7 +9,7 @@
 <meta name="description" content="Short-form video editor and AI video creator in Budapest. Ads, UGC and Reels for brands: hooks, editing, captions, sound and fully AI-generated scenes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Davyd Rafaelian — Short-form Video Editor &amp; AI Video Creator">
-<meta property="og:description" content="Portfolio: 156 videos — AI commercials, UGC &amp; meme ads, Reels for brands.">
+<meta property="og:description" content="Portfolio: 157 videos — AI commercials, UGC &amp; meme ads, Reels for brands.">
 <meta property="og:url" content="https://davaraf.github.io/">
 <link rel="alternate" hreflang="en" href="https://davaraf.github.io/">
 <link rel="alternate" hreflang="uk" href="https://davaraf.github.io/uk.html">
@@ -90,6 +90,7 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 .st .im>img,.shot>img{transition:transform .8s var(--ease)}.st:hover .im>img,.tile:hover .shot>img{transform:scale(1.05)}
 .st>span:last-child{display:block;margin-top:12px;font-size:14px;font-weight:500;line-height:1.35}
 
+.st .len{right:6px;bottom:6px}
 /* сетка работ */
 .tabs{display:flex;align-items:baseline;gap:10px 21px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line)}
 .tab{position:relative;padding:8px 0 12px;font-size:14px;color:var(--mute);white-space:nowrap}
@@ -113,6 +114,7 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 .meta .g{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:3px}
 .more{display:flex;margin:44px auto 0}
 
+.only-ph{display:none}
 /* кейс */
 .cs-lead{font-size:clamp(19px,2vw,24px);line-height:1.45;letter-spacing:-.015em;max-width:860px;text-wrap:pretty}
 .cs-lead em{font-style:normal;color:var(--mute)}
@@ -245,10 +247,34 @@ dialog::backdrop{background:#000}
  .stage .end{align-content:center;padding:0 12px;background:#000}
  .lead{font-size:17px;margin:16px 0 24px}
  .btns{gap:8px}.btns .btn{flex:1 1 auto;padding:0 12px}
- .grid{grid-template-columns:1fr 1fr;gap:22px 10px}
- .tabs{flex-wrap:nowrap;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding:0 56px 4px 16px;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
- .tabs.prod{flex-wrap:wrap;gap:2px 20px;padding:0 16px 12px;-webkit-mask-image:none;mask-image:none}.prod>span{flex-basis:100%;padding-bottom:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
  .cs-shots{display:block}
+ .cs-more summary{background:none;color:var(--fg);border-color:#3a3a40}
+ .catsub{font-size:14px;line-height:1.5;margin-bottom:18px}
+ .styles{gap:10px}.st .im{border-radius:12px}
+ .vw video:not(.land){height:62dvh}.pl{gap:12px}.pn{margin-bottom:8px}#player .x{right:4px}
+ /* работы на телефоне: липкая строка категорий, полки по категориям, плотная сетка */
+ .nav .w{height:56px}.mn{inset:56px 0 auto}html{scroll-padding-top:20px}
+ .nav.s{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #work .tabs,#work #clients{display:none}#work .hd{margin-bottom:8px}
+ .bar{position:sticky;top:56px;z-index:20;display:flex;align-items:center;gap:8px;margin:0 -16px 20px;padding:8px 0 8px 16px;background:#000;border-bottom:1px solid var(--line)}
+ .chips{display:flex;flex:1;min-width:0;gap:8px;overflow-x:auto;scrollbar-width:none;margin-left:-8px;padding:0 24px 0 16px;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 36px),transparent)}
+ .chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#18181b;color:#d4d4d8;font-size:15px;font-weight:500;white-space:nowrap}
+ .chip i{font-style:normal;font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+ .chip.on{background:var(--fg);color:#000}.chip.on i{color:#52525b}
+ .allc{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #3a3a40;display:grid;place-items:center}
+ .shelves{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}#cats[open]{display:block}
+ .shelf>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+ .shelf h3,.topics h3{font-size:20px;font-weight:500;letter-spacing:-.02em}.shelf h3 i{font-style:normal;font-size:14px;color:var(--mute);margin-left:7px;letter-spacing:0}
+ .shelf .all{min-height:44px;padding-left:16px;font-size:14px;color:#c9c9cc}.shelf .all:after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 2px 1px 7px}
+ .row{display:grid;grid-auto-flow:column;grid-auto-columns:min(39vw,164px);gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:0 16px;overscroll-behavior-x:contain}
+ .row .tile{scroll-snap-align:start}.row .shot{aspect-ratio:2/3}.row .tile .shot img{object-fit:cover}.row .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+ .meta .t{text-wrap:wrap}#work .meta .g{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #grid{grid-auto-flow:dense}#grid .tile.wide{grid-column:span 2}#grid .tile.wide .shot{aspect-ratio:16/9}
+ #cats{width:100%;margin:auto 0 0;padding:8px 16px calc(24px + env(safe-area-inset-bottom));background:#0f0f11;border-radius:20px 20px 0 0;max-height:86dvh;overflow:auto;overscroll-behavior:contain}
+ #cats::backdrop{background:rgba(0,0,0,.7)}#cats .x{position:sticky;top:0;right:auto;float:right;margin:2px -8px 0 0;border:0;background:#0f0f11}
+ #cats h3{font-size:14px;font-weight:500;color:var(--mute);padding-top:16px}#cats .chip{background:#1f1f23}#cats .chip.on{background:var(--fg)}
  .cs-more summary{display:block;font-size:14px;padding:13px 12px;text-align:center}
  #case .cs-vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 24px;padding:0 16px;scroll-padding:0 16px}#case .cs-vids .tile{scroll-snap-align:start}
  .contact{padding-top:80px}
@@ -257,6 +283,8 @@ dialog::backdrop{background:#000}
  .facts div{gap:20px}
  footer{padding-top:56px}
 }
+@media (max-width:640px) and (max-height:740px){.vw video:not(.land){height:56dvh}}
+@media (max-width:350px){.nav b{font-size:14px}.nav .btn.sm{padding:0 11px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -308,9 +336,11 @@ dialog::backdrop{background:#000}
 
 <section id="work"><div class="w">
   <div class="hd"><h2>All work</h2><button class="ps" type="button" id="clients">Short on time? Start with client work</button></div>
-  <div class="tabs" role="group" aria-label="Format"><button class="tab on" data-f="all" aria-pressed="true">All<sup>156</sup></button><button class="tab" data-f="ugc" aria-pressed="false">Client work<sup>9</sup></button><button class="tab" data-f="ai" aria-pressed="false">AI video<sup>64</sup></button><button class="tab" data-f="edit" aria-pressed="false">Video editing<sup>60</sup></button><button class="tab" data-f="motion" aria-pressed="false">Motion design<sup>23</sup></button><button class="tab" data-f="mg" aria-pressed="false">Motion graphics<sup>15</sup></button><button class="tab" data-f="inhouse" aria-pressed="false">In-house ads<sup>29</sup></button><button class="tab" data-f="zola" aria-pressed="false">Lash studio<sup>10</sup></button><button class="tab" data-f="design" aria-pressed="false">Product & fashion<sup>4</sup></button></div>
+  <div class="tabs" role="group" aria-label="Format"><button class="tab on" data-f="all" aria-pressed="true">All<sup>157</sup></button><button class="tab" data-f="ugc" aria-pressed="false">Client work<sup>9</sup></button><button class="tab" data-f="ai" aria-pressed="false">AI video<sup>64</sup></button><button class="tab" data-f="edit" aria-pressed="false">Video editing<sup>61</sup></button><button class="tab" data-f="motion" aria-pressed="false">Motion design<sup>24</sup></button><button class="tab" data-f="mg" aria-pressed="false">Motion graphics<sup>15</sup></button><button class="tab" data-f="inhouse" aria-pressed="false">In-house ads<sup>29</sup></button><button class="tab" data-f="zola" aria-pressed="false">Lash studio<sup>10</sup></button><button class="tab" data-f="design" aria-pressed="false">Product & fashion<sup>4</sup></button></div>
   <div class="tabs prod" role="group" aria-label="By topic"><span>By topic</span><button class="tab" data-f="t-beauty" aria-pressed="false">Beauty & lashes<sup>17</sup></button><button class="tab" data-f="t-food" aria-pressed="false">Food<sup>10</sup></button><button class="tab" data-f="t-home" aria-pressed="false">Home<sup>6</sup></button><button class="tab" data-f="t-fitness" aria-pressed="false">Fitness & health<sup>10</sup></button><button class="tab" data-f="t-sport" aria-pressed="false">Sport<sup>34</sup></button><button class="tab" data-f="t-fashion" aria-pressed="false">Fashion<sup>8</sup></button><button class="tab" data-f="t-tech" aria-pressed="false">Apps & courses<sup>18</sup></button></div>
+  <div class="bar only-ph" id="bar" data-more="Show {n} more" data-see="See all"><button class="allc" type="button" id="allc" aria-label="All categories" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M5 9h8M7.5 13h3"/></svg></button><div class="chips" id="chips"></div></div>
   <p class="catsub" data-cat="ai" hidden>I write the prompts, pick references, generate the shots, then cut and mix.</p><p class="catsub" data-cat="edit" hidden>Talking heads, video sales letters (VSL), podcast clips, UGC, memes, product ads and beauty Reels. I cut in CapCut, do captions and graphics in HyperFrames and 3D in Blender.</p><p class="catsub" data-cat="motion" hidden>My own concept edits: people, speeches and stories with type, collage and 3D around them. I make it in code with Claude: HTML/CSS layouts rendered in HyperFrames, 3D in Blender, no After Effects.</p><p class="catsub" data-cat="mg" hidden>Pure graphics, no presenter: videos for apps, websites and services. Interfaces, type, logos and 3D. Most were made for a trading-journal web app; Spotify is my own concept. Made in code with Claude, 3D in Blender.</p><p class="catsub" data-cat="ugc" hidden>Talking heads, a podcast clip, a VSL-style health ad, shop and studio promos. Some of these clients are in the US and Czechia.</p><p class="catsub" data-cat="inhouse" hidden>Five months in-house in 2026, making TikTok, Reels and Shorts ads for one brand: memes, skits, before/after, unboxings and product demos, plus AI scenes and intros.</p><p class="catsub" data-cat="zola" hidden>Russian-language Reels for a lash artist who works with ZOLA products. Salon footage plus AI scenes.</p><p class="catsub" data-cat="design" hidden>Ad concepts and product animations.</p>
+  <div class="shelves only-ph" id="shelves"></div>
   <div class="grid" id="grid">
 <h3 class="gh" data-g="own" hidden>Full edits</h3>
 <h3 class="gh" data-g="ba" hidden>Before / after</h3>
@@ -318,6 +348,7 @@ dialog::backdrop{background:#000}
 <button class="tile" data-cat="ai" data-src="videos/n12.mp4" data-title="West Coast music video" data-desc="A lowrider at sunset, a rapper in a blue shirt and three girls on the sidewalk, all 3D cartoon. My own concept, not commissioned." data-tags="Concept|AI video|Beat sync|CapCut"><span class="shot"><img src="thumbs/n12.jpg" alt="" loading="lazy"><span class="len"><i></i>0:30</span></span><span class="meta"><span class="t">West Coast music video</span><span class="g">Concept · AI video</span></span></button>
 <button class="tile" data-cat="ugc edit t-fitness" data-src="videos/n3.mp4" data-title="Promo for a US fitness trainer" data-desc="A long promo for social, cut around the way the trainer talks. Captions run word by word, and I cleaned up the footage with AI." data-tags="Client|CapCut|Talking head|Personal brand"><span class="shot"><img src="thumbs/n3.jpg" alt="" loading="lazy"><span class="len"><i></i>4:22</span></span><span class="meta"><span class="t">Promo for a US fitness trainer</span><span class="g">Client · CapCut</span></span></button>
 <button class="tile" data-cat="own motion edit" data-src="videos/e15.mp4" data-title="“AI CEO”" data-desc="Sam Altman imagines an AI running a company, and the graphics act it out: cut-out, large type behind the head, cards and a phone interface. Lines trimmed and reordered. The “CEO score” is a joke, not data. My own concept, not commissioned or endorsed. Footage: Conversations with Tyler (CC BY); photos: TechCrunch, Steve Jurvetson (CC BY 2.0), edited." data-tags="Concept|Motion design|Talking head|Kinetic text"><span class="shot"><img style="object-position:50% 12%" src="thumbs/e15.jpg" alt="" loading="lazy"><span class="len"><i></i>0:19</span></span><span class="meta"><span class="t">“AI CEO”</span><span class="g">Concept · Motion design</span></span></button>
+<button class="tile" data-cat="own motion edit" data-src="videos/e23.mp4" data-title="“Carry on”" data-desc="Demi Moore on getting ready to play an officer: boots too big, massive blisters on day one, and she still asks for tape and carries on. I cut her out of a white studio, built a red 3D set around her and added a paper collage, 3D boots and moving type. Pauses trimmed, speech slightly sped up. A personal edit, not a client job; no affiliation with Demi Moore or Vanity Fair. Interview: Vanity Fair, YouTube. Music: Mixkit." data-tags="Concept|Motion design|Talking head|Kinetic text"><span class="shot"><img style="object-position:50% 25%" src="thumbs/e23.jpg" alt="" loading="lazy"><span class="len"><i></i>0:18</span></span><span class="meta"><span class="t">“Carry on”</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="own motion edit" data-src="videos/e1.mp4" data-title="“Be water”" data-desc="Bruce Lee’s idea applied to editing: water takes the shape of the cup, an edit takes the shape of the story. My own concept, not commissioned." data-tags="Concept|Motion design|3D figure|Kinetic text"><span class="shot"><img src="thumbs/e1.jpg" alt="" loading="lazy"><span class="len"><i></i>0:17</span></span><span class="meta"><span class="t">“Be water”</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="own motion edit" data-src="videos/e21.mp4" data-title="McConaughey on 90% and 15%" data-desc="Matthew McConaughey thought he had planned 90% of his successes. Then he wrote a book, read it back and got about 15%. He is cut out of the podcast, titles sit behind his head, and the graphics and the clover ball are my own. Pauses and side remarks trimmed. A personal edit, not a client job; no affiliation with Matthew McConaughey. Footage: Blocks podcast by Neal Brennan, YouTube (CC BY), trimmed, cut out and re-edited. Editing style inspired by @aslaniedits. Music and sound effects: Mixkit." data-tags="Concept|Motion design|Talking head|Kinetic text"><span class="shot"><img style="object-position:50% 40%" src="thumbs/e21.jpg" alt="" loading="lazy"><span class="len"><i></i>0:28</span></span><span class="meta"><span class="t">McConaughey on 90% and 15%</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="ai t-fashion" data-src="videos/n13.mp4" data-title="Bridal ring ad" data-desc="A bride in lace by a window; the ring on her hand, near her face, then up to the light. All generated." data-tags="AI video|Product ad|Vertical|CapCut"><span class="shot"><img src="thumbs/n13.jpg" alt="" loading="lazy"><span class="len"><i></i>0:10</span></span><span class="meta"><span class="t">Bridal ring ad</span><span class="g">AI video</span></span></button>
@@ -327,9 +358,8 @@ dialog::backdrop{background:#000}
 <button class="tile" data-cat="ai t-sport" data-src="videos/n26.mp4" data-title="TikTok Shop ad for a tennis book" data-desc="A girl in tennis whites finds MATCH POINT on a warehouse shelf, then reads it courtside. “Comment ‘Point’ for the link” stays on screen." data-tags="AI UGC|TikTok Shop|CTA caption|CapCut"><span class="shot"><img src="thumbs/n26.jpg" alt="" loading="lazy"><span class="len"><i></i>0:12</span></span><span class="meta"><span class="t">TikTok Shop ad for a tennis book</span><span class="g">AI UGC</span></span></button>
 <button class="tile r wide" data-cat="ai" data-src="videos/v6.mp4" data-title="Starlight headliner course ad" data-desc="Sells a course for installers. A detailer under the starlit car ceiling, a glimpse of the install, then the e-book and a button." data-tags="Higgsfield|Direct response|CTA"><span class="shot"><img src="thumbs/v6.jpg" alt="" loading="lazy"><span class="len"><i></i>0:05</span></span><span class="meta"><span class="t">Starlight headliner course ad</span><span class="g">AI video · Higgsfield</span></span></button>
 <button class="tile" data-cat="ai ugc t-food" data-src="videos/72.mp4" data-title="Burger brand commercial" data-desc="Client project. The macro food shots are generated and had to look photoreal, so I upscaled and detailed the textures." data-tags="Client|Kling|Runway|Magnific AI|ChatGPT · Gemini"><span class="shot"><img src="thumbs/72.jpg" alt="" loading="lazy"><span class="len"><i></i>0:15</span></span><span class="meta"><span class="t">Burger brand commercial</span><span class="g">Client · AI video · Kling</span></span></button>
-<button class="tile" data-cat="own motion edit" data-src="videos/e7.mp4" data-title="Doctor turned creator" data-desc="A talking head cut into a story, with travel shots, light effects and captions that change with the mood. My own concept, not commissioned. Footage: Dr Chris G, YouTube (CC BY), edited." data-tags="Concept|Motion design|Talking head|Captions"><span class="shot"><img src="thumbs/e7.jpg" alt="" loading="lazy"><span class="len"><i></i>0:37</span></span><span class="meta"><span class="t">Doctor turned creator</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="ai t-beauty" data-src="videos/s39.mp4" data-title="Beauty studio promo" data-desc="Lash application in macro, a ring light, then the client with a hand mirror. Kept warm and soft." data-tags="Higgsfield|Local business"><span class="shot"><img src="thumbs/s39.jpg" alt="" loading="lazy"><span class="len"><i></i>0:10</span></span><span class="meta"><span class="t">Beauty studio promo</span><span class="g">AI video · Higgsfield</span></span></button>
-<button class="tile r wide" data-cat="mg t-tech" data-src="videos/m16.mp4" data-title="Spotify: there’s a mix for everything" data-desc="A mood gets typed into search, a hall of album covers opens up, then the player takes over in 3D. No people, only type, interface and 3D objects. An unofficial concept, not commissioned by or affiliated with Spotify. Motion inspired by @dnyxstudios and @utkarshhh.motion. Album covers made from Mixkit stills; music: Mixkit." data-tags="Concept|Motion graphics|3D phone|App ad"><span class="shot"><img src="thumbs/m16.jpg" alt="" loading="lazy"><span class="len"><i></i>0:16</span></span><span class="meta"><span class="t">Spotify: there’s a mix for everything</span><span class="g">Concept · Motion graphics</span></span></button>
+<button class="tile r wide" data-cat="mg t-tech" data-v="thumbs/m16v.jpg" data-src="videos/m16.mp4" data-title="Spotify: there’s a mix for everything" data-desc="A mood gets typed into search, a hall of album covers opens up, then the player takes over in 3D. No people, only type, interface and 3D objects. An unofficial concept, not commissioned by or affiliated with Spotify. Motion inspired by @dnyxstudios and @utkarshhh.motion. Album covers made from Mixkit stills; music: Mixkit." data-tags="Concept|Motion graphics|3D phone|App ad"><span class="shot"><img src="thumbs/m16.jpg" alt="" loading="lazy"><span class="len"><i></i>0:16</span></span><span class="meta"><span class="t">Spotify: there’s a mix for everything</span><span class="g">Concept · Motion graphics</span></span></button>
 <button class="tile" data-cat="mg t-tech" data-src="videos/m1.mp4" data-title="Year in numbers" data-desc="The logo assembles, the equity curve draws itself, then come the trade calendar and the counters. Every frame is code: HTML/CSS rendered to video." data-tags="Motion graphics|Code + HyperFrames|Claude Opus 5.5"><span class="shot"><img src="thumbs/m1.jpg" alt="" loading="lazy"><span class="len"><i></i>0:15</span></span><span class="meta"><span class="t">Year in numbers</span><span class="g">Motion graphics</span></span></button>
 <button class="tile" data-cat="ai t-fashion" data-src="videos/a5.mp4" data-title="Paris fashion walk" data-desc="A model in a grey coat walks past a Parisian facade and stops for a close-up. Made as a Reel for a fashion brand." data-tags="AI video|Fashion|Vertical"><span class="shot"><img src="thumbs/a5.jpg" alt="" loading="lazy"><span class="len"><i></i>0:15</span></span><span class="meta"><span class="t">Paris fashion walk</span><span class="g">AI video</span></span></button>
 <button class="tile" data-cat="own motion edit" data-src="videos/e5.mp4" data-title="Gukesh on the only moment that matters" data-desc="A chess interview turned into a black-and-white collage. The king and the chess clock are my own Blender models. My own concept, not commissioned. Footage: Titan Watches, YouTube (CC BY), edited." data-tags="Concept|Motion design|Collage|Blender"><span class="shot"><img src="thumbs/e5.jpg" alt="" loading="lazy"><span class="len"><i></i>0:18</span></span><span class="meta"><span class="t">Gukesh on the only moment that matters</span><span class="g">Concept · Motion design</span></span></button>
@@ -338,6 +368,7 @@ dialog::backdrop{background:#000}
 <button class="tile" data-cat="own motion edit t-home" data-src="videos/e13.mp4" data-title="Los Angeles mansion tour" data-desc="A house tour with an animated map, large numbers behind the host and fast cuts between rooms. My own concept, not commissioned. Footage: JP - Mansion Tours, YouTube (CC BY), edited. Map: © OpenStreetMap." data-tags="Concept|Motion design|Real estate|Map animation"><span class="shot"><img src="thumbs/e13.jpg" alt="" loading="lazy"><span class="len"><i></i>0:40</span></span><span class="meta"><span class="t">Los Angeles mansion tour</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="own motion edit t-sport" data-src="videos/e11.mp4" data-title="“How hard you can get hit”" data-desc="The speech from Rocky Balboa cut over stock boxing footage, with text set behind the fighter. My own concept, not commissioned." data-tags="Concept|Motion design|Beat sync|Text behind subject"><span class="shot"><img src="thumbs/e11.jpg" alt="" loading="lazy"><span class="len"><i></i>0:20</span></span><span class="meta"><span class="t">“How hard you can get hit”</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile r wide" data-cat="own motion edit" data-src="videos/e3.mp4" data-title="Howard Hughes and the plane that flew once" data-desc="A short documentary about the H-4 Hercules: archive photos, newsreels and a 3D reconstruction of the plane. My own concept, not commissioned." data-tags="Concept|Motion design|Documentary|3D reconstruction"><span class="shot"><img src="thumbs/e3.jpg" alt="" loading="lazy"><span class="len"><i></i>1:16</span></span><span class="meta"><span class="t">Howard Hughes and the plane that flew once</span><span class="g">Concept · Motion design</span></span></button>
+<button class="tile" data-cat="own motion edit" data-src="videos/e7.mp4" data-title="Doctor turned creator" data-desc="A talking head cut into a story, with travel shots, light effects and captions that change with the mood. My own concept, not commissioned. Footage: Dr Chris G, YouTube (CC BY), edited." data-tags="Concept|Motion design|Talking head|Captions"><span class="shot"><img src="thumbs/e7.jpg" alt="" loading="lazy"><span class="len"><i></i>0:37</span></span><span class="meta"><span class="t">Doctor turned creator</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="ai t-beauty" data-src="videos/n2.mp4" data-title="Foundation UGC ad" data-desc="Opens on an eye close-up, then the presenter shows the bottle and sponges it on by a sunny window. Looks like a phone selfie." data-tags="AI UGC|Beauty|TikTok|CapCut"><span class="shot"><img src="thumbs/n2.jpg" alt="" loading="lazy"><span class="len"><i></i>0:20</span></span><span class="meta"><span class="t">Foundation UGC ad</span><span class="g">AI UGC</span></span></button>
 <button class="tile" data-cat="ai t-beauty" data-src="videos/v4.mp4" data-title="Face serum UGC ad" data-desc="She holds up the serum, puts it on and talks to the camera in a bright bathroom, framed like a selfie." data-tags="AI UGC|Beauty|Talking head"><span class="shot"><img src="thumbs/v4.jpg" alt="" loading="lazy"><span class="len"><i></i>0:10</span></span><span class="meta"><span class="t">Face serum UGC ad</span><span class="g">AI UGC</span></span></button>
 <button class="tile" data-cat="ai t-fitness" data-src="videos/fd6.mp4" data-title="Gloria, 72: “My body feels 40”" data-desc="The second AI character on the same network of accounts, this time in the gym: “here’s the boring stuff I do every day”." data-tags="AI influencer|YouTube Shorts|TikTok"><span class="shot"><img src="thumbs/fd6.jpg" alt="" loading="lazy"><span class="len"><i></i>0:13</span></span><span class="meta"><span class="t">Gloria, 72: “My body feels 40”</span><span class="g">FitDine · AI influencer</span></span></button>
@@ -460,7 +491,7 @@ dialog::backdrop{background:#000}
 <button class="tile" data-cat="design t-beauty" data-src="videos/33.mp4" data-title="Product card, animated" data-desc="A still, minimalist product design that now moves, but only slightly. The light is soft and the camera glides." data-tags="Product graphics|Animation"><span class="shot"><img src="thumbs/33.jpg" alt="" loading="lazy"><span class="len"><i></i>0:08</span></span><span class="meta"><span class="t">Product card, animated</span><span class="g">Product graphics</span></span></button>
 <button class="tile" data-cat="design t-fashion" data-src="videos/35.mp4" data-title="Simple product visual" data-desc="Nothing extra in the frame, and the product looks expensive." data-tags="Product graphics|Animation"><span class="shot"><img src="thumbs/35.jpg" alt="" loading="lazy"><span class="len"><i></i>0:08</span></span><span class="meta"><span class="t">Simple product visual</span><span class="g">Product graphics</span></span></button>
 <button class="tile" data-cat="ba motion edit" data-src="videos/e16.mp4" data-title="Before / after: “AI CEO”" data-desc="The source interview on the left, the finished edit on the right. Footage: Conversations with Tyler (CC BY); photos: TechCrunch, Steve Jurvetson (CC BY 2.0), edited." data-tags="Concept|Motion design|Before / after"><span class="shot"><img style="object-position:50% 24%" src="thumbs/e16.jpg" alt="" loading="lazy"><span class="len"><i></i>0:19</span></span><span class="meta"><span class="t">Before / after: “AI CEO”</span><span class="g">Concept · Motion design</span></span></button>
-<button class="tile" data-cat="ba motion edit" data-src="videos/e22.mp4" data-title="Before / after: McConaughey" data-desc="The podcast footage on the left, the finished edit on the right. Footage: Blocks podcast by Neal Brennan, YouTube (CC BY), trimmed, cut out and re-edited." data-tags="Concept|Motion design|Before / after"><span class="shot"><img style="object-position:50% 40%" src="thumbs/e22.jpg" alt="" loading="lazy"><span class="len"><i></i>0:28</span></span><span class="meta"><span class="t">Before / after: McConaughey</span><span class="g">Concept · Motion design</span></span></button>
+<button class="tile" data-cat="ba motion edit" data-src="videos/e22.mp4" data-title="Before / after: McConaughey" data-desc="The podcast footage on the left, the finished edit on the right. Footage: Blocks podcast by Neal Brennan, YouTube (CC BY), trimmed, cut out and re-edited." data-tags="Concept|Motion design|Before / after"><span class="shot"><img style="object-position:50% 24%" src="thumbs/e22.jpg" alt="" loading="lazy"><span class="len"><i></i>0:28</span></span><span class="meta"><span class="t">Before / after: McConaughey</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="ba motion edit" data-src="videos/e2.mp4" data-title="Before / after: “Be water”" data-desc="On the left is what I started with: a plain grey 3D figure, stock clips of water, flat shapes. On the right is the finished edit." data-tags="Concept|Motion design|Before / after"><span class="shot"><img style="object-position:50% 24%" src="thumbs/e2.jpg" alt="" loading="lazy"><span class="len"><i></i>0:17</span></span><span class="meta"><span class="t">Before / after: “Be water”</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="ba motion edit" data-src="videos/e10.mp4" data-title="Before / after: Kennedy’s Moon speech" data-desc="On the left are the raw archive photos and footage, on the right is what they became." data-tags="Concept|Motion design|Before / after"><span class="shot"><img style="object-position:50% 24%" src="thumbs/e10.jpg" alt="" loading="lazy"><span class="len"><i></i>0:14</span></span><span class="meta"><span class="t">Before / after: Kennedy’s Moon speech</span><span class="g">Concept · Motion design</span></span></button>
 <button class="tile" data-cat="ba motion edit" data-src="videos/e8.mp4" data-title="Before / after: doctor turned creator" data-desc="The same phrases side by side: the source video on the left, the finished edit on the right. Footage: Dr Chris G, YouTube (CC BY), edited." data-tags="Concept|Motion design|Before / after"><span class="shot"><img style="object-position:50% 24%" src="thumbs/e8.jpg" alt="" loading="lazy"><span class="len"><i></i>0:37</span></span><span class="meta"><span class="t">Before / after: doctor turned creator</span><span class="g">Concept · Motion design</span></span></button>
@@ -504,6 +535,7 @@ dialog::backdrop{background:#000}
       <h3 id="vt"></h3><p class="tg" id="vg"></p><p id="vd"></p><button type="button" id="same">More like this</button><div class="ask"><a id="like" data-subj="Video like “{t}”">Message me about a video like this</a><a id="wa" data-text="Hi Davyd, I’d like a video like “{t}”." target="_blank" rel="noopener">WhatsApp</a></div></div>
   </div>
 </dialog>
+<dialog class="only-ph" id="cats" aria-label="All categories"><button class="x" type="button" aria-label="Close">×</button><div></div></dialog>
 <dialog id="shot" aria-label="Screenshot"><button class="x" aria-label="Close">×</button><div class="sv"><img id="shotimg" alt="" draggable="false"></div><div class="hint">Click to zoom · drag to move · Esc to close</div></dialog>
 
 <script>
@@ -534,19 +566,21 @@ const show = i => {
   const to = kin(t); $('same').hidden = !to || (to === cur && t.classList.contains('tile'));
   vid.play().catch(() => {});
 };
-document.querySelectorAll('[data-src]').forEach(t => t.addEventListener('click', () => {
-  list = [...t.parentNode.querySelectorAll('[data-src]')].filter(x => !x.hidden);
-  y0 = scrollY; dlg.showModal(); history.pushState({player: 1}, ''); dlg.focus(); dlg.scrollTop = 0; show(list.indexOf(t));
-}));
-let after = null, ret = null; // ret: the list and place to return to after "More like this"
+document.addEventListener('click', e => { const t = e.target.closest('[data-src]'); if (!t) return;
+  const shelf = t.closest('[data-shelf]'); // a card on a phone shelf opens the whole category
+  list = shelf ? inCat(shelf.dataset.shelf) : [...t.parentNode.querySelectorAll('[data-src]')].filter(x => !x.hidden);
+  y0 = scrollY; dlg.showModal(); history.pushState({player: 1}, ''); dlg.focus(); dlg.scrollTop = 0; show(list.findIndex(x => x.dataset.src === t.dataset.src));
+});
+let hop = false, allY = null, after = null, ret = null; // ret: the list and place to return to after "More like this"
 const shut = to => { after = to || null; dlg.close(); };
 dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (history.state && history.state.player) history.back(); });
-document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) ret = null; }); // a menu link fires popstate too: go where it points
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { ret = null; hop = true; setTimeout(() => hop = false, 300); } }); // a menu link fires popstate too: go where it points
 addEventListener('popstate', () => {
-  if (ret && !dlg.open && !after && !(history.state && history.state.tab)) { const r = ret; ret = null; document.querySelector('.tab[data-f=' + r.f + ']').click(); if (r.all) filter(r.f, true); setTimeout(() => scrollTo({top: r.y, behavior: 'instant'}), 30); return; }
+  if (ret && !dlg.open && !after && !(history.state && history.state.tab)) { const r = ret; ret = null; pick(r.f, r.n); setTimeout(() => scrollTo({top: r.y, behavior: 'instant'}), 30); return; }
+  if (phone.matches && cur !== 'all' && !hop && !dlg.open && !after && !history.state) { const y = allY; allY = null; pick('all'); setTimeout(() => { if (y !== null) scrollTo({top: y, behavior: 'instant'}); history.scrollRestoration = 'auto'; }, 30); return; } // phones: Back goes from a category to the shelves
   const was = y0; y0 = 0; if (dlg.open) dlg.close(); if (after) { const f = after; after = null; setTimeout(f, 80); } else if (was) setTimeout(() => scrollTo({top: was, behavior: 'instant'}), 30); }); // the phone's Back closes the player and keeps the place in the list
-const goTab = f => { document.querySelector('.tab[data-f=' + f + ']').click(); $('work').scrollIntoView(); };
-$('same').onclick = () => { const f = kin(list[at]), r = {f: cur, y: y0, all: more.hidden && tiles.filter(t => !t.hidden).length > FIRST}; shut(() => { history.pushState({tab: 1}, ''); ret = r; goTab(f); }); };
+const goTab = f => { pick(f); if (!phone.matches) $('work').scrollIntoView(); };
+$('same').onclick = () => { const f = kin(list[at]), r = {f: cur, y: y0, n: Math.max(FIRST, tiles.filter(t => !t.hidden).length)}; shut(() => { if (!(history.state && history.state.tab)) { history.pushState({tab: 1}, ''); ret = r; } goTab(f); }); };
 $('close').onclick = () => shut();
 $('prev').onclick = () => show(at - 1);
 $('next').onclick = $('nxt').onclick = () => show(at + 1);
@@ -588,30 +622,68 @@ if (!still && matchMedia('(hover: hover)').matches) document.querySelectorAll('.
 // tabs: three rows first, the rest after "Show all"
 const FIRST = innerWidth > 980 ? 15 : 16, /* fills the last row */ more = $('more'), tiles = [...document.querySelectorAll('#grid .tile')], heads = [...document.querySelectorAll('.gh')]; let cur = 'all';
 const long = t => /^([2-9]|\d\d):/.test(t.querySelector('.len')?.textContent || '');
-const filter = (f, all) => {
-  cur = f; let m = tiles.filter(t => f === 'all' || t.dataset.cat.split(' ').includes(f));
+const phone = matchMedia('(max-width:640px)'), label = f => (document.querySelector('.tab[data-f="' + f + '"]') || document.querySelector('.gh[data-g="' + f + '"]')).firstChild.data;
+const inCat = f => { // works of one category, in the order they are shown
+  let m = tiles.filter(t => f === 'all' || t.dataset.cat.split(' ').includes(f));
   const late = t => long(t) + (f === 'ugc' && !t.dataset.cat.includes('edit')) + (f === 't-beauty' && /zola|ugc/.test(t.dataset.cat)); // inside a tab, videos over two minutes go last; client work opens with edits, beauty with skincare
   if (f !== 'all') m = [0, 1, 2].flatMap(k => m.filter(t => late(t) === k));
-  // before / after versions stand apart from the full videos; the motion tab has two groups
-  const has = (t, c) => t.dataset.cat.split(' ').includes(c), g = t => has(t, 'ba') ? 'ba' : f === 'motion' ? 'own' : '', tall = f === 'motion' || f === 'mg';
-  m = ['', 'own', 'ba'].flatMap(k => m.filter(t => g(t) === k)); all = all || tall;
+  return ['', 'own', 'ba'].flatMap(k => m.filter(t => group(t, f) === k));
+};
+// before / after versions stand apart from the full videos; the motion tab has two groups, on phones they are two categories
+const group = (t, f) => t.dataset.cat.split(' ').includes('ba') ? 'ba' : f === 'motion' ? 'own' : '';
+const bare = t => t.dataset.title.replace(/^[^:]+:\s*(.)/, (_, c) => c.toUpperCase()); // without "Before / after:"
+const filter = (f, n = FIRST) => {
+  cur = f; const m = inCat(f), g = t => group(t, f), tall = !phone.matches && (f === 'motion' || f === 'mg'), shelves = phone.matches && f === 'all'; if (tall) n = Infinity;
   $('grid').classList.toggle('tall', tall);
   $('grid').append(...(f === 'all' ? tiles : m));
   tiles.forEach(t => { t.hidden = true; });
-  m.forEach((t, i) => t.hidden = !all && i >= FIRST);
-  heads.forEach(h => { const a = m.filter(t => g(t) === h.dataset.g); h.hidden = a.length < 3 || a[0].hidden; if (a[0]) a[0].before(h); });
-  more.hidden = all || m.length <= FIRST; more.textContent = (f === 'all' ? more.dataset.all : more.dataset.catAll).replace('{n}', m.length);
-  document.querySelectorAll('.catsub').forEach(p => p.hidden = p.dataset.cat !== f);
+  m.forEach((t, i) => t.hidden = i >= n);
+  heads.forEach(h => { const a = m.filter(t => g(t) === h.dataset.g); h.hidden = a.length < 3 || a[0].hidden || f === h.dataset.g; if (a[0]) a[0].before(h); });
+  more.hidden = shelves || m.length <= n; more.textContent = phone.matches ? $('bar').dataset.more.replace('{n}', Math.min(FIRST, m.length - n)) : (f === 'all' ? more.dataset.all : more.dataset.catAll).replace('{n}', m.length);
+  document.querySelectorAll('.tab,.chip').forEach(x => { const on = x.dataset.f === f; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  if (phone.matches) m.forEach(t => { if (group(t, f) === 'ba') t.querySelector('.t').textContent = f === 'ba' ? bare(t) : t.dataset.title; });
+  $('grid').hidden = shelves; $('shelves').hidden = !shelves;
+  document.querySelectorAll('.catsub').forEach(p => p.hidden = p.dataset.cat !== (f === 'own' ? 'motion' : f));
   return m;
 };
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-  filter(b.dataset.f);
-  const bar = b.parentNode; bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
-  if ($('work').getBoundingClientRect().top < 0) $('work').scrollIntoView({behavior: 'instant'}); // the new list starts at its top
-}));
-more.addEventListener('click', () => filter(cur, true)[FIRST].focus({preventScroll: true}));
-filter('all');
+const pick = (f, n) => {
+  if (phone.matches) f = f === 'motion' ? 'own' : f; else if (f === 'own' || f === 'ba') f = 'motion';
+  filter(f, n);
+  if (!phone.matches) { if ($('work').getBoundingClientRect().top < 0) $('work').scrollIntoView({behavior: 'instant'}); return; } // the new list starts at its top
+  const c = $('chips'), on = c.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - c.offsetLeft - (c.clientWidth - on.offsetWidth) / 2;
+  scrollTo({top: $('bar').previousElementSibling.previousElementSibling.previousElementSibling.getBoundingClientRect().bottom + scrollY - 48, behavior: 'instant'});
+};
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => pick(b.dataset.f)));
+more.addEventListener('click', () => { const n = tiles.filter(t => !t.hidden).length; filter(cur, phone.matches ? n + FIRST : Infinity)[n].focus({preventScroll: true}); });
+
+// phones: a sticky row of categories, a sheet with all of them, and one shelf per category instead of a mixed list
+const FORMATS = ['ba', 'own', 'mg', 'ai', 'ugc', 'edit', 'inhouse', 'zola', 'design'], TOPICS = [...document.querySelectorAll('.prod .tab')].map(b => b.dataset.f);
+const chips = fs => fs.map(f => `<button class="chip" type="button" data-f="${f}">${label(f === 'own' ? 'motion' : f)} <i>${inCat(f).length}</i></button>`).join('');
+const build = () => {
+  if (!phone.matches || $('chips').firstChild) return;
+  const topic = document.querySelector('.prod span').textContent, used = new Set();
+  $('chips').innerHTML = chips(['all', ...FORMATS, ...TOPICS]);
+  $('cats').lastElementChild.innerHTML = `<h3>${document.querySelector('.tabs').getAttribute('aria-label')}</h3><div class="wrap">${chips(['all', ...FORMATS])}</div><h3>${topic}</h3><div class="wrap">${chips(TOPICS)}</div>`;
+  FORMATS.forEach(f => { const all = inCat(f), box = document.createElement('div'); box.className = 'shelf'; box.dataset.shelf = f;
+    box.innerHTML = `<div><h3>${label(f === 'own' ? 'motion' : f)} <i>${all.length}</i></h3><button class="all" type="button" data-f="${f}" aria-label="${$('bar').dataset.see}: ${label(f === 'own' ? 'motion' : f)}">${$('bar').dataset.see}</button></div><div class="row"></div>`;
+    const fresh = all.filter(t => !used.has(t) && (t.dataset.v || !t.classList.contains('wide'))).slice(0, 8);
+    if (f === 'own') fresh.push(fresh.shift()); // the before / after shelf above opens with the same video
+    fresh.forEach(t => { used.add(t); const c = t.cloneNode(true); c.hidden = false; if (t.dataset.v) c.querySelector('img').src = t.dataset.v;
+      if (f === 'ba') c.querySelector('.t').textContent = bare(t); // the shelf title already says it
+      box.lastChild.append(c); });
+    $('shelves').append(box); });
+  $('shelves').insertAdjacentHTML('beforeend', `<div class="topics"><h3>${topic}</h3><div class="wrap">${chips(TOPICS)}</div></div>`);
+};
+document.addEventListener('click', e => { const b = e.target.closest('.chip,.shelf .all'); if (!b) return;
+  const f = b.dataset.f, st = history.state; $('cats').close();
+  if (f === 'all' && st && st.cat) return history.back(allY = null); // popstate shows the shelves
+  if (cur === 'all' && f !== 'all') { allY = scrollY; if (!st) { history.scrollRestoration = 'manual'; history.pushState({cat: f}, ''); history.scrollRestoration = 'auto'; } } else if (st && st.cat) history.replaceState({cat: f}, '');
+  pick(f); $('chips').querySelector('.on').focus({preventScroll: true}); });
+$('allc').onclick = () => $('cats').showModal();
+$('cats').onclick = e => { if (e.target === $('cats') || e.target.closest('.x')) $('cats').close(); };
+let kept = null; // the phone category to come back to after a turn of the phone
+phone.addEventListener('change', () => { build(); $('cats').close(); const y = scrollY; if (!phone.matches) kept = cur; pick(phone.matches && cur === 'motion' && kept || cur); scrollTo({top: y, behavior: 'instant'}); });
+build(); filter('all'); if (phone.matches && history.state && history.state.cat) filter(history.state.cat); // after a reload
 $('clients').onclick = () => goTab('ugc');
 
 $('copy').onclick = async e => { const b = e.target, was = b.textContent;

@@ -153,7 +153,7 @@ h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-
 .facts div{display:flex;justify-content:space-between;gap:32px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
 .facts div:first-child{border-top:1px solid var(--line)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;padding-top:13px}.tools p{flex-basis:100%;font-size:15px;color:var(--mute);margin-bottom:4px}.tools span{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--mute)}
-p,.cs-hero>span{text-wrap:pretty}h2{text-wrap:balance}#clients{color:var(--fg)}.meta .t{text-wrap:balance}
+p,.cs-hero>span{text-wrap:pretty}h2{text-wrap:balance}.meta .t{text-wrap:balance}
 .facts span{color:var(--mute);white-space:nowrap}
 .facts b{font-weight:500;text-align:right;max-width:400px;text-wrap:balance}
 
@@ -257,7 +257,7 @@ dialog::backdrop{background:#000}
  /* работы на телефоне: липкая строка категорий, полки по категориям, плотная сетка */
  .nav .w{height:56px}.mn{inset:56px 0 auto}html{scroll-padding-top:20px}
  .nav.s{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}
- #work .tabs,#work #clients{display:none}#work .hd{margin-bottom:8px}
+ #work .tabs{display:none}#work .hd{margin-bottom:8px}
  .bar{position:sticky;top:56px;z-index:20;display:flex;align-items:center;gap:8px;margin:0 -16px 20px;padding:8px 0 8px 16px;background:#000;border-bottom:1px solid var(--line)}
  .chips{display:flex;flex:1;min-width:0;gap:8px;overflow-x:auto;scrollbar-width:none;margin-left:-8px;padding:0 24px 0 16px;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 36px),transparent)}
  .chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#18181b;color:#d4d4d8;font-size:15px;font-weight:500;white-space:nowrap}
@@ -336,11 +336,11 @@ dialog::backdrop{background:#000}
 </div></section>
 
 <section id="work"><div class="w">
-  <div class="hd"><h2>All work</h2><button class="ps" type="button" id="clients">Short on time? Start with client work</button></div>
-  <div class="tabs" role="group" aria-label="Format"><button class="tab on" data-f="all" aria-pressed="true">All<sup>170</sup></button><button class="tab" data-f="ba" aria-pressed="false">Before / after<sup>17</sup></button><button class="tab" data-f="ugc" aria-pressed="false">Client work<sup>9</sup></button><button class="tab" data-f="ai" aria-pressed="false">AI video<sup>64</sup></button><button class="tab" data-f="edit" aria-pressed="false">Video editing<sup>72</sup></button><button class="tab" data-f="motion" aria-pressed="false">Motion design<sup>35</sup></button><button class="tab" data-f="mg" aria-pressed="false">Motion graphics<sup>17</sup></button><button class="tab" data-f="inhouse" aria-pressed="false">In-house ads<sup>29</sup></button><button class="tab" data-f="zola" aria-pressed="false">Lash studio<sup>10</sup></button><button class="tab" data-f="design" aria-pressed="false">Product & fashion<sup>4</sup></button></div>
+  <div class="hd"><h2>All work</h2></div>
+  <div class="tabs" role="group" aria-label="Format"><button class="tab on" data-f="all" aria-pressed="true">All<sup>170</sup></button><button class="tab" data-f="ba" aria-pressed="false">Before / after<sup>17</sup></button><button class="tab" data-f="ai" aria-pressed="false">AI video<sup>64</sup></button><button class="tab" data-f="edit" aria-pressed="false">Video editing<sup>72</sup></button><button class="tab" data-f="motion" aria-pressed="false">Motion design<sup>35</sup></button><button class="tab" data-f="mg" aria-pressed="false">Motion graphics<sup>17</sup></button><button class="tab" data-f="inhouse" aria-pressed="false">In-house ads<sup>29</sup></button><button class="tab" data-f="zola" aria-pressed="false">Lash studio<sup>10</sup></button><button class="tab" data-f="design" aria-pressed="false">Product & fashion<sup>4</sup></button></div>
   <div class="tabs prod" role="group" aria-label="By topic"><span>By topic</span><button class="tab" data-f="t-beauty" aria-pressed="false">Beauty & lashes<sup>17</sup></button><button class="tab" data-f="t-food" aria-pressed="false">Food<sup>10</sup></button><button class="tab" data-f="t-home" aria-pressed="false">Home<sup>6</sup></button><button class="tab" data-f="t-fitness" aria-pressed="false">Fitness & health<sup>10</sup></button><button class="tab" data-f="t-sport" aria-pressed="false">Sport<sup>34</sup></button><button class="tab" data-f="t-fashion" aria-pressed="false">Fashion<sup>8</sup></button><button class="tab" data-f="t-tech" aria-pressed="false">Apps & courses<sup>19</sup></button></div>
   <div class="bar only-ph" id="bar" data-more="Show {n} more" data-see="See all"><button class="allc" type="button" id="allc" aria-label="All categories" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M5 9h8M7.5 13h3"/></svg></button><div class="chips" id="chips"></div></div>
-  <p class="catsub" data-cat="ai" hidden>I write the prompts, pick references, generate the shots, then cut and mix.</p><p class="catsub" data-cat="edit" hidden>Talking heads, video sales letters (VSL), podcast clips, UGC, memes, product ads and beauty Reels. I cut in CapCut, do captions and graphics in HyperFrames and 3D in Blender.</p><p class="catsub" data-cat="motion" hidden>My own concept edits: people, speeches and stories with type, collage and 3D around them. I make it in code with Claude: HTML/CSS layouts rendered in HyperFrames, 3D in Blender, no After Effects.</p><p class="catsub" data-cat="mg" hidden>Pure graphics, no presenter: videos for apps, websites and services. Interfaces, type, logos and 3D. Most were made for a trading-journal web app; Spotify and Gemini are my own concepts. Made in code with Claude, 3D in Blender.</p><p class="catsub" data-cat="ugc" hidden>Talking heads, a podcast clip, a VSL-style health ad, shop and studio promos. Some of these clients are in the US and Czechia.</p><p class="catsub" data-cat="inhouse" hidden>Five months in-house in 2026, making TikTok, Reels and Shorts ads for one brand: memes, skits, before/after, unboxings and product demos, plus AI scenes and intros.</p><p class="catsub" data-cat="zola" hidden>Russian-language Reels for a lash artist who works with ZOLA products. Salon footage plus AI scenes.</p><p class="catsub" data-cat="design" hidden>Ad concepts and product animations.</p>
+  <p class="catsub" data-cat="ai" hidden>I write the prompts, pick references, generate the shots, then cut and mix.</p><p class="catsub" data-cat="edit" hidden>Talking heads, video sales letters (VSL), podcast clips, UGC, memes, product ads and beauty Reels. I cut in CapCut, do captions and graphics in HyperFrames and 3D in Blender.</p><p class="catsub" data-cat="motion" hidden>My own concept edits: people, speeches and stories with type, collage and 3D around them. I make it in code with Claude: HTML/CSS layouts rendered in HyperFrames, 3D in Blender, no After Effects.</p><p class="catsub" data-cat="mg" hidden>Pure graphics, no presenter: videos for apps, websites and services. Interfaces, type, logos and 3D. Most were made for a trading-journal web app; Spotify and Gemini are my own concepts. Made in code with Claude, 3D in Blender.</p><p class="catsub" data-cat="inhouse" hidden>Five months in-house in 2026, making TikTok, Reels and Shorts ads for one brand: memes, skits, before/after, unboxings and product demos, plus AI scenes and intros.</p><p class="catsub" data-cat="zola" hidden>Russian-language Reels for a lash artist who works with ZOLA products. Salon footage plus AI scenes.</p><p class="catsub" data-cat="design" hidden>Ad concepts and product animations.</p>
   <div class="shelves only-ph" id="shelves"></div>
   <div class="grid" id="grid">
 <h3 class="gh" data-g="own" hidden>Full edits</h3>
@@ -639,7 +639,7 @@ const long = t => /^([2-9]|\d\d):/.test(t.querySelector('.len')?.textContent || 
 const phone = matchMedia('(max-width:640px)'), label = f => (document.querySelector('.tab[data-f="' + f + '"]') || document.querySelector('.gh[data-g="' + f + '"]')).firstChild.data;
 const inCat = f => { // works of one category, in the order they are shown
   let m = tiles.filter(t => f === 'all' || t.dataset.cat.split(' ').includes(f));
-  const late = t => long(t) + (f === 'ugc' && !t.dataset.cat.includes('edit')) + (f === 't-beauty' && /zola|ugc/.test(t.dataset.cat)); // inside a tab, videos over two minutes go last; client work opens with edits, beauty with skincare
+  const late = t => long(t) + (f === 't-beauty' && /zola|ugc/.test(t.dataset.cat)); // inside a tab, videos over two minutes go last; beauty opens with skincare
   if (f !== 'all') m = [0, 1, 2].flatMap(k => m.filter(t => late(t) === k));
   return ['', 'own', 'ba'].flatMap(k => m.filter(t => group(t, f) === k));
 };
@@ -671,7 +671,7 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 more.addEventListener('click', () => { const n = tiles.filter(t => !t.hidden).length; filter(cur, phone.matches ? n + FIRST : Infinity)[n].focus({preventScroll: true}); });
 
 // phones: a sticky row of categories, a sheet with all of them, and one shelf per category instead of a mixed list
-const FORMATS = ['ba', 'own', 'mg', 'ai', 'ugc', 'edit', 'inhouse', 'zola', 'design'], TOPICS = [...document.querySelectorAll('.prod .tab')].map(b => b.dataset.f);
+const FORMATS = ['ba', 'own', 'mg', 'ai', 'edit', 'inhouse', 'zola', 'design'], TOPICS = [...document.querySelectorAll('.prod .tab')].map(b => b.dataset.f);
 const chips = fs => fs.map(f => `<button class="chip" type="button" data-f="${f}">${label(f === 'own' ? 'motion' : f)} <i>${inCat(f).length}</i></button>`).join('');
 const build = () => {
   if (!phone.matches || $('chips').firstChild) return;
@@ -698,7 +698,6 @@ $('cats').onclick = e => { if (e.target === $('cats') || e.target.closest('.x'))
 let kept = null; // the phone category to come back to after a turn of the phone
 phone.addEventListener('change', () => { build(); $('cats').close(); const y = scrollY; if (!phone.matches) kept = cur; pick(phone.matches && cur === 'motion' && kept || cur); scrollTo({top: y, behavior: 'instant'}); });
 build(); filter('all'); if (phone.matches && history.state && history.state.cat) filter(history.state.cat); // after a reload
-$('clients').onclick = () => goTab('ugc');
 
 $('copy').onclick = async e => { const b = e.target, was = b.textContent;
   try { await navigator.clipboard.writeText('ddrafaelian2009@gmail.com'); b.textContent = b.dataset.done; setTimeout(() => b.textContent = was, 3000); }
